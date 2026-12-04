@@ -22,6 +22,10 @@ def unused_argument_cop_names(source)
   offenses(source).map(&:cop_name).grep(/UnusedMethodArgument/)
 end
 
+def block_end_newline_cop_names(source)
+  offenses(source).map(&:cop_name).grep(/BlockEndNewline/)
+end
+
 # The source as `rubocop -a` leaves it, with default.yml
 def corrected(source)
   require "tmpdir"
