@@ -135,6 +135,9 @@ Style/StringLiterals:
 Layout/ArgumentAlignment:
   EnforcedStyle: with_fixed_indentation
 
+Layout/BlockEndNewline:
+  Enabled: false
+
 Layout/CaseIndentation:
   IndentOneStep: true
 
@@ -210,6 +213,9 @@ Lint/FloatComparison:
 
 Lint/UnusedMethodArgument:
   Enabled: false
+
+Hubbado/BlockEndNewline:
+  Enabled: true
 
 Hubbado/MultilineMethodArgumentLineBreaks:
   Enabled: true
