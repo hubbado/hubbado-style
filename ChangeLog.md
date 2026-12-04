@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+# [1.14.0 - 2026-12-04]
+## Changed
+- Hubbado/BlockEndNewline replaces Layout/BlockEndNewline. It allows a one-liner
+  spec on the subject, `it { is_expected.to ... }`, to close on the last line of
+  its expectation. Every other multiline block is flagged as before
+
 # [1.13.0 - 2026-11-24]
 ## Changed
 - Lint/FloatComparison skips `test/**/*`, where a test compares a value with
