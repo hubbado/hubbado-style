@@ -28,7 +28,7 @@ module RuboCop
 
         def declarations(node, names, options)
           indentation = "\n#{' ' * node.loc.column}"
-          option_source = options.map(&:source)
+          option_source = options.flat_map { |option| option.children.map(&:source) }
 
           names
             .map { |name| [node.method_name, [name.source, *option_source].join(', ')].join(' ') }

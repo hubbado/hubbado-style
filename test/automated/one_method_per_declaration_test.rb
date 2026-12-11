@@ -85,6 +85,26 @@ context "One Method Per Declaration" do
     end
   end
 
+  context "delegate with its options over several lines" do
+    source = <<~RUBY
+      class Example
+        delegate :id,
+          :terms,
+          to: :worker,
+          private: true
+      end
+    RUBY
+
+    test "Corrected to one declaration for each name, with the options on its line" do
+      assert(corrected(source) == <<~RUBY)
+        class Example
+          delegate :id, to: :worker, private: true
+          delegate :terms, to: :worker, private: true
+        end
+      RUBY
+    end
+  end
+
   context "One name" do
     source = <<~RUBY
       class Example
