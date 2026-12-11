@@ -142,6 +142,60 @@ context "One Method Per Declaration" do
     end
   end
 
+  context "A declaration with a modifier condition" do
+    source = <<~RUBY
+      class Example
+        attr_reader :name, :email if ENABLED
+      end
+    RUBY
+
+    test "Not flagged, because splitting it would declare the first name with no condition" do
+      assert(declaration_cop_names(source).empty?)
+    end
+  end
+
+  context "A declaration whose value is assigned" do
+    source = <<~RUBY
+      class Example
+        readers = attr_reader :name, :email
+      end
+    RUBY
+
+    test "Not flagged, because two statements cannot stand in its place" do
+      assert(declaration_cop_names(source).empty?)
+    end
+  end
+
+  context "A declaration alone in a block" do
+    source = <<~RUBY
+      included do
+        attr_reader :name, :email
+      end
+    RUBY
+
+    test "Flagged" do
+      assert(declaration_cop_names(source) == ["Hubbado/OneMethodPerDeclaration"])
+    end
+  end
+
+  context "A declaration with a comment inside it" do
+    source = <<~RUBY
+      class Example
+        delegate :id, # read by the serializer
+          :terms,
+          to: :worker
+      end
+    RUBY
+
+    test "Flagged" do
+      assert(declaration_cop_names(source) == ["Hubbado/OneMethodPerDeclaration"])
+    end
+
+    test "Not corrected, so that the comment is kept" do
+      assert(corrected(source) == source)
+    end
+  end
+
   context "A call on a receiver" do
     source = <<~RUBY
       Example.attr_reader :name, :email
