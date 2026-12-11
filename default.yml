@@ -224,6 +224,9 @@ Hubbado/MultilineMethodArgumentLineBreaks:
 Hubbado/MultilineInterpolation:
   Enabled: true
 
+Hubbado/OneMethodPerDeclaration:
+  Enabled: true
+
 Hubbado/UnusedMethodArgument:
   Enabled: true
   Severity: warning
