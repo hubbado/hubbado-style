@@ -227,6 +227,9 @@ Hubbado/MultilineInterpolation:
 Hubbado/OneMethodPerDeclaration:
   Enabled: true
 
+Hubbado/DelegationWithOptions:
+  Enabled: true
+
 Hubbado/UnusedMethodArgument:
   Enabled: true
   Severity: warning
