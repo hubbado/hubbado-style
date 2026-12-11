@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+# [1.16.0 - 2026-12-11]
+## Added
+- Hubbado/DelegationWithOptions flags a `delegate` with `prefix:` or
+  `allow_nil:`, and corrects it to a one-line method, such as
+  `def master_rate_client_amount(...) = master_rate&.client_amount(...)`. A
+  writer, and `allow_nil:` for a method that `nil` has, are reported but not
+  corrected, because a one-line method would not behave as `delegate` does
+
+## Migration
+- Run `rubocop -a`, then check any writer or `allow_nil:` delegation that it
+  reports and does not correct
+
 # [1.15.0 - 2026-12-11]
 ## Added
 - Hubbado/OneMethodPerDeclaration flags a `delegate`, `attr_reader`,
