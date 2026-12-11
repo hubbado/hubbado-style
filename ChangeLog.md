@@ -9,8 +9,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Hubbado/OneMethodPerDeclaration flags a `delegate`, `attr_reader`,
   `attr_writer` or `attr_accessor` that declares more than one name, and
   corrects it to one declaration for each name, with the options repeated on
-  each line. A call on a receiver, a splat, and a declaration given to another
-  call, such as `private attr_reader`, are left alone
+  each line. It flags only a declaration that stands as a statement: one on a
+  receiver, with a splat, given to another call (`private attr_reader`), with a
+  modifier condition or whose value is used is left alone. A declaration with a
+  comment inside it is reported but not corrected, so the comment is kept
 
 ## Migration
 - Run `rubocop -a` to split the declarations that name more than one method
