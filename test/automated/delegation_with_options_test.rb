@@ -139,6 +139,34 @@ context "Delegation With Options" do
     end
   end
 
+  context "allow_nil: true for a method that ActiveSupport gives nil" do
+    source = <<~RUBY
+      class Example
+        delegate :blank?, to: :resource, allow_nil: true
+      end
+    RUBY
+
+    test "Not corrected, because delegate calls it on nil in the application" do
+      assert(corrected(source) == source)
+    end
+  end
+
+  context "An option whose key is not a symbol" do
+    source = <<~RUBY
+      class Example
+        delegate :name, "to" => :resource, prefix: true
+      end
+    RUBY
+
+    test "Flagged, without an error" do
+      assert(delegation_cop_names(source) == ["Hubbado/DelegationWithOptions"])
+    end
+
+    test "Not corrected, because its target is not known" do
+      assert(corrected(source) == source)
+    end
+  end
+
   context "A delegation with neither option" do
     source = <<~RUBY
       class Example

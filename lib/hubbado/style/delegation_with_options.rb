@@ -15,6 +15,29 @@ module RuboCop
 
         OPTIONS = %i[to prefix allow_nil private].freeze
 
+        # Methods that ActiveSupport adds to nil, which RuboCop runs without, so that
+        # nil.respond_to? cannot see them
+        ACTIVE_SUPPORT_NIL_METHODS = %w[
+          acts_like?
+          as_json
+          blank?
+          deep_dup
+          duplicable?
+          html_safe?
+          in?
+          instance_values
+          instance_variable_names
+          presence
+          presence_in
+          present?
+          to_json
+          to_param
+          to_query
+          try
+          try!
+          with_options
+        ].freeze
+
         METHOD_NAME = /\A[a-z_][a-zA-Z0-9_]*\z/
         VARIABLE = /\A@{1,2}[a-z_][a-zA-Z0-9_]*\z/
 
@@ -48,7 +71,9 @@ module RuboCop
         end
 
         def options(hash)
-          hash.pairs.to_h { |pair| [pair.key.value, pair.value] if pair.key.sym_type? }.compact
+          hash.pairs
+            .select { |pair| pair.key.sym_type? }
+            .to_h { |pair| [pair.key.value, pair.value] }
         end
 
         # nil where the one-line method would not behave as delegate does
@@ -62,12 +87,16 @@ module RuboCop
           prefix = prefix(options[:prefix], options[:to])
           return if [allow_nil, private, receiver, prefix].any?(:unknown) || receiver.nil?
           # delegate calls a method that nil has on nil, where a safe call gives nil
-          return if allow_nil && nil.respond_to?(name)
+          return if allow_nil && nil_has?(name)
 
           method_name = prefix ? "#{prefix}_#{name}" : name
           call = "#{receiver}#{allow_nil ? '&.' : '.'}#{name}(...)"
 
           "#{'private ' if private}def #{method_name}(...) = #{call}"
+        end
+
+        def nil_has?(name)
+          nil.respond_to?(name) || ACTIVE_SUPPORT_NIL_METHODS.include?(name)
         end
 
         def literal_boolean(node)
