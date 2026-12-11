@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+# [1.15.0 - 2026-12-11]
+## Added
+- Hubbado/OneMethodPerDeclaration flags a `delegate`, `attr_reader`,
+  `attr_writer` or `attr_accessor` that declares more than one name, and
+  corrects it to one declaration for each name, with the options repeated on
+  each line. A call on a receiver, a splat, and a declaration given to another
+  call, such as `private attr_reader`, are left alone
+
+## Migration
+- Run `rubocop -a` to split the declarations that name more than one method
+
 # [1.14.0 - 2026-12-04]
 ## Changed
 - Hubbado/BlockEndNewline replaces Layout/BlockEndNewline. It allows a one-liner
