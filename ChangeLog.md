@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+# [1.17.0 - 2026-12-14]
+## Added
+- Hubbado/DoubleQuotedTestDescription flags a test description in single
+  quotes, and corrects it to double quotes with the same text. It covers `it`,
+  `context`, `specify`, `example`, `scenario`, `feature`, TestBench `test` and
+  the shared example names. `describe` is flagged only when its text has a
+  space, so a describe that names code, such as `'#call'`, stays as it is
+
+## Migration
+- Run `rubocop -a` to put the test descriptions in double quotes
+
 # [1.16.0 - 2026-12-11]
 ## Added
 - Hubbado/DelegationWithOptions flags a `delegate` with `prefix:` or
